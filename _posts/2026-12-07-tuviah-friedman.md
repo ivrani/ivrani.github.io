@@ -9,6 +9,7 @@ image_alt: "أدولف أيخمان في قفص الاتهام خلال محاك
 image_caption: "أيخمان في محاكمته بالقدس عام 1961، وقد أسهمت ملفات فريدمان في بناء القضية ضده"
 image_credit: "مكتب الصحافة الحكومي الإسرائيلي"
 image_license: "ملكية عامة"
+image_position: top
 image_page: "https://commons.wikimedia.org/wiki/File:Adolf_Eichmann_at_Trial1961.jpg"
 source_title: "What's It Like Being a Nazi Hunter? The Files of Tuviah Friedman"
 source_author: "عميت ناؤور"

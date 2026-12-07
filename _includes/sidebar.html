@@ -1,4 +1,3 @@
-<aside>
+{% if site.eras.size > 0 %}<aside>
 <div class="box"><h3>الحقب</h3><ul>{% for e in site.eras %}<li>{{ e }}</li>{% endfor %}</ul></div>
-<div class="box"><h3>منهج الترجمة</h3><p>المصادر عبرية وإسرائيلية حصراً. الترجمة بتصرف وبأسلوب يلائم روح النص. النصوص المقدسة تُنقل عن الترجمات العربية المعتمدة، وما لا ترجمة له يُترجم بأسلوب يواكبه. <a href="{{ '/about/' | relative_url }}">المزيد</a></p></div>
-</aside>
+</aside>{% else %}<aside></aside>{% endif %}

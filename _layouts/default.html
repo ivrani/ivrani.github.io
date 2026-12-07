@@ -8,8 +8,8 @@
 {% seo %}{% feed_meta %}
 </head>
 <body><div class="wrap">
-<header class="site"><div class="orn">✦ ✦ ✦</div><h1><a href="{{ '/' | relative_url }}">{{ site.title }}</a></h1><div class="sub">{{ site.description }}</div></header>
+<header class="site"><div class="orn">✦ ✦ ✦</div><h1><a href="{{ '/' | relative_url }}">{{ site.title }}</a></h1>{% if site.description != "" %}<div class="sub">{{ site.description }}</div>{% endif %}</header>
 <nav class="main"><a href="{{ '/' | relative_url }}">الرئيسية</a>{% for c in site.categories_list %}<a href="{{ '/categories/' | append: c.slug | append: '/' | relative_url }}">{{ c.name }}</a>{% endfor %}<a href="{{ '/about/' | relative_url }}">عن المدونة</a></nav>
 {{ content }}
-<footer>{{ site.title }} · ترجمات بتصرف من مصادرها العبرية والإسرائيلية · <a href="{{ '/feed.xml' | relative_url }}">خلاصة RSS</a></footer>
+<footer>{{ site.title }} · <a href="{{ '/feed.xml' | relative_url }}">خلاصة RSS</a></footer>
 </div></body></html>

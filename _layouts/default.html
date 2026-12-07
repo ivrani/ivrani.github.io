@@ -9,7 +9,7 @@
 </head>
 <body><div class="wrap">
 <header class="site"><div class="orn">✦ ✦ ✦</div><h1><a href="{{ '/' | relative_url }}">{{ site.title }}</a></h1>{% if site.description != "" %}<div class="sub">{{ site.description }}</div>{% endif %}</header>
-<nav class="main"><a href="{{ '/' | relative_url }}">الرئيسية</a>{% for c in site.categories_list %}<a href="{{ '/categories/' | append: c.slug | append: '/' | relative_url }}">{{ c.name }}</a>{% endfor %}<a href="{{ '/about/' | relative_url }}">عن المدونة</a></nav>
+<nav class="main"><a href="{{ '/' | relative_url }}">الرئيسية</a><a href="{{ '/abwab/' | relative_url }}">الأبواب</a><a href="{{ '/about/' | relative_url }}">عن المدونة</a></nav>
 {{ content }}
 <footer>{{ site.title }} · <a href="{{ '/feed.xml' | relative_url }}">خلاصة RSS</a></footer>
 </div></body></html>

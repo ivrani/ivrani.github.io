@@ -38,3 +38,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 0;bord
 .origin p{margin:0;text-indent:0!important;color:var(--ink)}
 .origin a{direction:ltr;unicode-bidi:embed}
 .origin a{color:var(--blue2)}
+.bab-sec{background:var(--paper);border:1px solid var(--line);border-right:5px solid var(--blue2);padding:.8rem 1.4rem;margin-top:1.4rem}
+.bab-sec h2{font-family:'Aref Ruqaa',serif;color:var(--blue);font-size:1.4rem;margin:0}
+.bab-sec small{color:var(--muted);font-size:.8rem}
+.list li::marker{color:var(--gold);font-size:.7rem}

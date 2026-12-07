@@ -9,14 +9,6 @@ plugins:
   - jekyll-feed
   - jekyll-seo-tag
 eras: []
-categories_list:
-  - {slug: history, name: تاريخ}
-  - {slug: religion, name: دين}
-  - {slug: culture, name: ثقافة}
-  - {slug: biography, name: سير}
-  - {slug: myths, name: أساطير}
-  - {slug: wars, name: حروب}
-  - {slug: sports, name: رياضة}
 exclude:
   - README.md
   - Gemfile

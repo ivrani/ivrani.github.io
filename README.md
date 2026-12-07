@@ -9,7 +9,7 @@
 ---
 layout: post
 title: عنوان الترجمة
-category: history   # history | religion | culture | biography | myths | wars | sports
+bab: اسم الباب   # يُنشأ الباب تلقائياً مع أول مقال يحمله
 event_year: 1948
 source_title: عنوان النص الأصلي
 source_url: https://...

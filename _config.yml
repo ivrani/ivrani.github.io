@@ -1,0 +1,23 @@
+title: أوراق عبرية
+description: ترجمات من المصادر الإسرائيلية والعبرية · من البدايات حتى عام 1999
+lang: ar
+baseurl: ""
+url: "https://ivrani.github.io"
+permalink: /:year/:month/:day/:title/
+markdown: kramdown
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+eras:
+  - العصور القديمة
+  - الشتات والعصور الوسطى
+  - الحركة الصهيونية 1882–1948
+  - الدولة 1948–1999
+categories_list:
+  - {slug: history, name: تاريخ}
+  - {slug: religion, name: دين}
+  - {slug: culture, name: ثقافة}
+  - {slug: biography, name: سير}
+  - {slug: myths, name: أساطير}
+  - {slug: wars, name: حروب}
+  - {slug: sports, name: رياضة}

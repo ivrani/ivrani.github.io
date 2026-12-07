@@ -1,0 +1,10 @@
+---
+layout: default
+---
+{% assign cat = site.categories_list | where: "slug", page.category | first %}
+<article class="post">
+<div class="meta">{% if cat %}<a href="{{ '/categories/' | append: cat.slug | append: '/' | relative_url }}">{{ cat.name }}</a> · {% endif %}{% if page.era %}{{ page.era }} · {% endif %}{% if page.event_year %}سنة الحدث: {{ page.event_year }}{% endif %}</div>
+<h1>{{ page.title }}</h1>
+<div class="content">{{ content }}</div>
+<div class="source-box"><b>المصدر الأصلي:</b> {{ page.source }}{% if page.source_lang %} ({{ page.source_lang }}){% endif %}<br>ترجمة بتصرف · نُشر في {{ page.date | date: "%Y-%m-%d" }}</div>
+</article>

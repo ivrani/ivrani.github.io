@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+{% seo %}{% feed_meta %}
+</head>
+<body><div class="wrap">
+<header class="site"><div class="orn">✦ ✦ ✦</div><h1><a href="{{ '/' | relative_url }}">{{ site.title }}</a></h1><div class="sub">{{ site.description }}</div></header>
+<nav class="main"><a href="{{ '/' | relative_url }}">الرئيسية</a>{% for c in site.categories_list %}<a href="{{ '/categories/' | append: c.slug | append: '/' | relative_url }}">{{ c.name }}</a>{% endfor %}<a href="{{ '/about/' | relative_url }}">عن المدونة</a></nav>
+{{ content }}
+<footer>{{ site.title }} · ترجمات بتصرف من مصادرها العبرية والإسرائيلية · <a href="{{ '/feed.xml' | relative_url }}">خلاصة RSS</a></footer>
+</div></body></html>

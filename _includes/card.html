@@ -1,0 +1,6 @@
+{% assign cat = site.categories_list | where: "slug", include.post.category | first %}
+<div class="card">{% if cat %}<a class="tag" href="{{ '/categories/' | append: cat.slug | append: '/' | relative_url }}">{{ cat.name }}</a>{% endif %}
+<h2><a href="{{ include.post.url | relative_url }}">{{ include.post.title }}</a></h2>
+<div class="meta">المصدر: {{ include.post.source }}{% if include.post.event_year %} · سنة الحدث: {{ include.post.event_year }}{% endif %}</div>
+<p>{{ include.post.excerpt | strip_html | truncatewords: 40 }}</p>
+<div class="src">◆ ترجمة بتصرف</div></div>

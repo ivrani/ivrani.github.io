@@ -1,0 +1,9 @@
+---
+layout: default
+---
+<div class="grid"><main>
+<h2 style="color:var(--blue)">{{ page.title }}</h2>
+{% assign posts = site.posts | where: "category", page.slug %}
+{% for post in posts %}{% include card.html post=post %}{% endfor %}
+{% if posts.size == 0 %}<p>لا توجد ترجمات في هذا القسم بعد.</p>{% endif %}
+</main>{% include sidebar.html %}</div>

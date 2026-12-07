@@ -7,6 +7,7 @@ people: "رادوم، فيينا، حيفا"
 image: "https://commons.wikimedia.org/wiki/Special:FilePath/Tuvia_Friedman.jpg?width=1280"
 image_alt: "صورة شخصية لتوفيا فريدمان"
 image_caption: "توفيا فريدمان"
+image_fit: contain
 image_credit: "ويكيميديا كومنز"
 image_page: "https://commons.wikimedia.org/wiki/File:Tuvia_Friedman.jpg"
 source_title: "What's It Like Being a Nazi Hunter? The Files of Tuviah Friedman"

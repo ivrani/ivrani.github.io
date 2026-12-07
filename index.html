@@ -4,7 +4,7 @@ layout: default
 {%- assign latest = site.posts | first -%}
 {%- if latest -%}
 <section class="lead">
-  {% if latest.image %}<a href="{{ latest.url | relative_url }}"><img class="lead-img" src="{{ latest.image }}" alt="{{ latest.image_alt | escape }}" loading="eager"></a>{% endif %}
+  {% if latest.image %}<a href="{{ latest.url | relative_url }}"><img class="lead-img" src="{{ latest.image }}"{% if latest.image_fit %} style="object-fit:{{ latest.image_fit }};background:var(--paper2)"{% elsif latest.image_position %} style="object-position:{{ latest.image_position }}"{% endif %} alt="{{ latest.image_alt | escape }}" loading="eager"></a>{% endif %}
   <span class="label">أحدث الأوراق</span>
   {% if latest.bab %}<a class="bab" href="{{ '/abwab/' | relative_url }}#{{ latest.bab | slugify }}">{{ latest.bab }}</a>{% endif %}
   <h2><a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h2>
@@ -16,7 +16,7 @@ layout: default
 <section class="grid">
 {%- for post in site.posts offset:1 limit:12 -%}
   <article class="card">
-    {% if post.image %}<a href="{{ post.url | relative_url }}"><img class="card-img" src="{{ post.image }}" alt="{{ post.image_alt | escape }}" loading="lazy"></a>{% endif %}
+    {% if post.image %}<a href="{{ post.url | relative_url }}"><img class="card-img" src="{{ post.image }}"{% if post.image_fit %} style="object-fit:{{ post.image_fit }};background:var(--paper2)"{% elsif post.image_position %} style="object-position:{{ post.image_position }}"{% endif %} alt="{{ post.image_alt | escape }}" loading="lazy"></a>{% endif %}
     {% if post.bab %}<a class="bab" href="{{ '/abwab/' | relative_url }}#{{ post.bab | slugify }}">{{ post.bab }}</a>{% endif %}
     <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
     <p>{{ post.excerpt | strip_html | truncatewords: 28 }}</p>

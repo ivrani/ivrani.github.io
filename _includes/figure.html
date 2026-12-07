@@ -1,4 +1,4 @@
 <figure class="sura">
-  <img src="{{ include.p.image }}" alt="{{ include.p.image_alt | escape }}">
+  <img src="{{ include.p.image }}"{% if include.p.image_fit %} style="object-fit:{{ include.p.image_fit }};object-position:{{ include.p.image_position | default: 'center' }}"{% elsif include.p.image_position %} style="object-position:{{ include.p.image_position }}"{% endif %} alt="{{ include.p.image_alt | escape }}">
   <figcaption>{{ include.p.image_caption }}{% if include.p.image_credit %} <span class="credit">(تصوير: {% if include.p.image_page %}<a href="{{ include.p.image_page }}" rel="noopener" target="_blank">{{ include.p.image_credit }}</a>{% else %}{{ include.p.image_credit }}{% endif %}{% if include.p.image_license %}، رخصة {{ include.p.image_license }}{% endif %})</span>{% endif %}</figcaption>
 </figure>

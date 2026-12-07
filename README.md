@@ -12,8 +12,11 @@ title: عنوان الترجمة
 category: history   # history | religion | culture | biography | myths | wars | sports
 era: الدولة 1948–1999
 event_year: 1948
-source: اسم المصدر الأصلي
-source_lang: بالعبرية
+source_title: عنوان النص الأصلي
+source_url: https://...
+source_author: اسم الكاتب
+source_publisher: جهة النشر
+source_lang: العبرية
 ---
 نص الترجمة...
 ```

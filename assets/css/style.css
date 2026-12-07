@@ -28,3 +28,7 @@ article.post blockquote{border-right:4px solid var(--gold);margin:16px 0;padding
 .source-box{margin-top:30px;border-top:2px solid var(--gold);padding-top:12px;font-size:17px;color:var(--muted)}
 footer{text-align:center;color:var(--muted);font-size:15px;padding:30px 0;border-top:1px solid var(--gold);margin-top:30px}
 @media(max-width:800px){.grid{grid-template-columns:1fr}.wrap{padding:16px}header.site h1{font-size:46px}article.post{padding:20px}}
+.origin{margin-top:40px;border:1px dashed var(--line);background:#efe9da;padding:18px 26px}
+.origin h4{margin:0 0 8px;font-size:24px;font-weight:400;color:var(--gold)}
+.origin p{margin:0;font-size:19px;line-height:2;color:var(--ink)}
+.origin a{color:var(--blue2)}

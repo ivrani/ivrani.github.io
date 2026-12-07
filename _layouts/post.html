@@ -6,5 +6,5 @@ layout: default
 {% assign bits = "" | split: "" %}{% if cat %}{% capture b %}<a href="{{ '/categories/' | append: cat.slug | append: '/' | relative_url }}">{{ cat.name }}</a>{% endcapture %}{% assign bits = bits | push: b %}{% endif %}{% if page.era %}{% assign bits = bits | push: page.era %}{% endif %}{% if page.event_year %}{% assign y = "سنة الحدث: " | append: page.event_year %}{% assign bits = bits | push: y %}{% endif %}{% if bits.size > 0 %}<div class="meta">{{ bits | join: " · " }}</div>{% endif %}
 <h1>{{ page.title }}</h1>
 <div class="content">{{ content }}</div>
-{% if page.source %}<div class="source-box"><b>المصدر الأصلي:</b> {{ page.source }}{% if page.source_lang %} ({{ page.source_lang }}){% endif %}<br>ترجمة بتصرف · نُشر في {{ page.date | date: "%Y-%m-%d" }}</div>{% endif %}
+{% if page.source_title %}<div class="origin"><h4>الأصل</h4><p>نُقلت هذه المقالة بتصرّف عن: {% if page.source_url %}<a href="{{ page.source_url }}" lang="{{ page.source_title_lang | default: 'en' }}" dir="auto">{{ page.source_title }}</a>{% else %}<span dir="auto">{{ page.source_title }}</span>{% endif %}{% if page.source_author %}، بقلم <span dir="auto">{{ page.source_author }}</span>{% endif %}{% if page.source_publisher %}، منشورة في {{ page.source_publisher }}{% endif %}{% if page.source_lang %} (عن {{ page.source_lang }}){% endif %}.</p></div>{% endif %}
 </article>

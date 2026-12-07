@@ -4,12 +4,12 @@ subtitle: "رجل لم ينسَ ولم يغفر، وكان أول من بلغت�
 date: 2026-12-07 18:36:00 +0300
 bab: "المحرقة وما بعدها"
 people: "رادوم، فيينا، حيفا"
-image: "https://commons.wikimedia.org/wiki/Special:FilePath/Tuvia_Friedman.jpg?width=1280"
-image_alt: "صورة شخصية لتوفيا فريدمان"
-image_caption: "توفيا فريدمان"
-image_fit: contain
-image_credit: "ويكيميديا كومنز"
-image_page: "https://commons.wikimedia.org/wiki/File:Tuvia_Friedman.jpg"
+image: "https://commons.wikimedia.org/wiki/Special:FilePath/Adolf_Eichmann_at_Trial1961.jpg?width=1280"
+image_alt: "أدولف أيخمان في قفص الاتهام خلال محاكمته في القدس عام 1961"
+image_caption: "أيخمان في محاكمته بالقدس عام 1961، وقد أسهمت ملفات فريدمان في بناء القضية ضده"
+image_credit: "مكتب الصحافة الحكومي الإسرائيلي"
+image_license: "ملكية عامة"
+image_page: "https://commons.wikimedia.org/wiki/File:Adolf_Eichmann_at_Trial1961.jpg"
 source_title: "What's It Like Being a Nazi Hunter? The Files of Tuviah Friedman"
 source_author: "عميت ناؤور"
 source_site: "مدونة «أمناء المكتبة» التابعة للمكتبة الوطنية الإسرائيلية"

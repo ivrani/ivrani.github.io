@@ -1,0 +1,33 @@
+name: نشر المقالات المجدولة
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: هل حان موعد مقال؟
+        id: due
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import glob, re, datetime as dt
+          now = dt.datetime.now(dt.timezone.utc)
+          due = False
+          for f in glob.glob("_posts/*.md"):
+              m = re.search(r"^date:\s*(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d) ([+-]\d{4})", open(f, encoding="utf-8").read(), re.M)
+              if not m: continue
+              d = dt.datetime.strptime(m.group(1) + " " + m.group(2), "%Y-%m-%d %H:%M:%S %z")
+              if now - dt.timedelta(minutes=20) < d <= now:
+                  due = True
+          print("due=" + ("true" if due else "false"))
+          PY
+      - name: إعادة بناء الموقع
+        if: steps.due.outputs.due == 'true' || github.event_name == 'workflow_dispatch'
+        run: |
+          curl -sS -X POST -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages/builds"

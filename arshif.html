@@ -1,0 +1,14 @@
+---
+layout: default
+title: الأرشيف
+permalink: /arshif/
+---
+<h1 class="page-title">الأرشيف</h1>
+{%- assign groups = site.posts | group_by_exp: "p", "p.date | date: '%Y-%m'" -%}
+{%- for g in groups -%}
+{%- assign d = g.items.first.date -%}{%- assign m = d | date: "%-m" | minus: 1 -%}
+<h2 class="month">{{ site.data.months[m] }} {{ d | date: "%Y" }}</h2>
+<ul class="list">
+{%- for p in g.items -%}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a> <span class="date">{% include date.html d=p.date %}{% if p.bab %} · {{ p.bab }}{% endif %}</span></li>{%- endfor -%}
+</ul>
+{%- endfor -%}

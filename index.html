@@ -1,6 +1,28 @@
 ---
 layout: default
 ---
-<div class="grid"><main>
-{% for post in site.posts %}{% include card.html post=post %}{% endfor %}
-</main>{% include sidebar.html %}</div>
+{%- assign latest = site.posts | first -%}
+{%- if latest -%}
+<section class="lead">
+  {% if latest.image %}<a href="{{ latest.url | relative_url }}"><img class="lead-img" src="{{ latest.image }}" alt="{{ latest.image_alt | escape }}" loading="eager"></a>{% endif %}
+  <span class="label">أحدث الأوراق</span>
+  {% if latest.bab %}<a class="bab" href="{{ '/abwab/' | relative_url }}#{{ latest.bab | slugify }}">{{ latest.bab }}</a>{% endif %}
+  <h2><a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h2>
+  {% if latest.subtitle %}<p class="subtitle">{{ latest.subtitle }}</p>{% endif %}
+  <p class="excerpt">{{ latest.excerpt | strip_html | truncatewords: 70 }}</p>
+  <a class="more" href="{{ latest.url | relative_url }}">تتمّة المقالة ←</a>
+</section>
+<div class="orn wide">✦ ✦ ✦</div>
+<section class="grid">
+{%- for post in site.posts offset:1 limit:12 -%}
+  <article class="card">
+    {% if post.image %}<a href="{{ post.url | relative_url }}"><img class="card-img" src="{{ post.image }}" alt="{{ post.image_alt | escape }}" loading="lazy"></a>{% endif %}
+    {% if post.bab %}<a class="bab" href="{{ '/abwab/' | relative_url }}#{{ post.bab | slugify }}">{{ post.bab }}</a>{% endif %}
+    <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+    <p>{{ post.excerpt | strip_html | truncatewords: 28 }}</p>
+    <span class="date">{% include date.html d=post.date %}</span>
+  </article>
+{%- endfor -%}
+</section>
+{% if site.posts.size > 13 %}<p class="center"><a class="more" href="{{ '/arshif/' | relative_url }}">سائر المقالات في الأرشيف ←</a></p>{% endif %}
+{%- endif -%}

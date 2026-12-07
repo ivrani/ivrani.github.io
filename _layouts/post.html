@@ -1,9 +1,24 @@
 ---
 layout: default
 ---
-<article class="post">
-{% assign bits = "" | split: "" %}{% if page.bab %}{% capture b %}<a href="{{ '/abwab/' | relative_url }}#{{ page.bab | slugify }}">{{ page.bab }}</a>{% endcapture %}{% assign bits = bits | push: b %}{% endif %}{% if page.era %}{% assign bits = bits | push: page.era %}{% endif %}{% if page.event_year %}{% assign y = "سنة الحدث: " | append: page.event_year %}{% assign bits = bits | push: y %}{% endif %}{% if bits.size > 0 %}<div class="meta">{{ bits | join: " · " }}</div>{% endif %}
-<h1>{{ page.title }}</h1>
-<div class="content">{{ content }}</div>
-{% if page.source_title %}<div class="origin"><h4>الأصل</h4><p>نُقلت هذه المقالة بتصرّف عن: {% if page.source_url %}<a href="{{ page.source_url }}" lang="{{ page.source_title_lang | default: 'en' }}" dir="auto">{{ page.source_title }}</a>{% else %}<span dir="auto">{{ page.source_title }}</span>{% endif %}{% if page.source_author %}، بقلم <span dir="auto">{{ page.source_author }}</span>{% endif %}{% if page.source_publisher %}، منشورة في {{ page.source_publisher }}{% endif %}{% if page.source_lang %} (عن {{ page.source_lang }}){% endif %}.</p></div>{% endif %}
+<article class="maqala">
+  <header>
+    {% if page.bab %}<a class="bab" href="{{ '/abwab/' | relative_url }}#{{ page.bab | slugify }}">{{ page.bab }}</a>{% endif %}
+    <h1>{{ page.title }}</h1>
+    {% if page.subtitle %}<p class="subtitle">{{ page.subtitle }}</p>{% endif %}
+    {% if page.source_title %}<p class="byline">{% include date.html d=page.date %}{% if page.people %} · {{ page.people }}{% endif %}</p>{% endif %}
+    <div class="orn">✦</div>
+  </header>
+  {% if page.image %}{% include figure.html p=page %}{% endif %}
+  <div class="matn">
+{{ content }}
+  </div>
+  {% if page.source_title %}<aside class="asl">
+    <h2>الأصل</h2>
+    <p>نُقلت هذه المقالة بتصرّف عن: {% if page.source_url %}<a href="{{ page.source_url }}" rel="noopener" target="_blank">{{ page.source_title }}</a>{% else %}{{ page.source_title }}{% endif %}{% if page.source_author %}، بقلم {{ page.source_author }}{% endif %}{% if page.source_site %}، منشورة في {{ page.source_site }}{% endif %}{% if page.source_lang %} ({{ page.source_lang }}){% endif %}.</p>
+  </aside>
+  <nav class="next-prev">
+    {% if page.previous %}<a href="{{ page.previous.url | relative_url }}">« {{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
+    {% if page.next %}<a href="{{ page.next.url | relative_url }}">{{ page.next.title }} »</a>{% endif %}
+  </nav>{% endif %}
 </article>

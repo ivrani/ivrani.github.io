@@ -8,7 +8,11 @@ markdown: kramdown
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
-eras: []
 exclude:
   - README.md
   - Gemfile
+timezone: Asia/Qatar
+defaults:
+  - scope: {path: "", type: posts}
+    values: {layout: post}
+future: false

@@ -4,10 +4,12 @@ title: الأبواب
 permalink: /abwab/
 ---
 <h1 class="page-title">الأبواب</h1>
-{% assign groups = site.posts | where_exp: "p", "p.bab" | group_by: "bab" | sort: "name" %}
-{% for g in groups %}
+{%- assign groups = site.posts | where_exp: "p", "p.bab" | group_by: "bab" | sort: "name" -%}
+{%- for g in groups -%}
 <section class="bab-sec" id="{{ g.name | slugify }}">
   <h2>{{ g.name }} <small>({{ g.size }})</small></h2>
-  <ul class="list">{% for p in g.items %}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a></li>{% endfor %}</ul>
+  <ul class="list">
+  {%- for p in g.items -%}<li><a href="{{ p.url | relative_url }}">{{ p.title }}</a> <span class="date">{% include date.html d=p.date %}</span></li>{%- endfor -%}
+  </ul>
 </section>
-{% endfor %}
+{%- endfor -%}

@@ -1,21 +1,26 @@
 # أوراق عبرية
 
-مدونة ترجمات من المصادر الإسرائيلية والعبرية منذ ظهوره وحتى اليوم، مبنية بـ Jekyll على GitHub Pages.
+مدونة ترجمات من المصادر الإسرائيلية والعبرية، مبنية بـ Jekyll على GitHub Pages.
 
 ## إضافة ترجمة
 أنشئ ملفاً في `_posts/` باسم `YYYY-MM-DD-slug.md`:
 
 ```yaml
 ---
-layout: post
-title: عنوان الترجمة
-bab: اسم الباب   # يُنشأ الباب تلقائياً مع أول مقال يحمله
-event_year: 1948
-source_title: عنوان النص الأصلي
-source_url: https://...
-source_author: اسم الكاتب
-source_publisher: جهة النشر
-source_lang: العبرية
+title: "عنوان الترجمة"
+subtitle: "عنوان فرعي"
+bab: "اسم الباب"        # يظهر الباب في صفحة الأبواب تلقائياً مع أول مقال يحمله
+people: ""
+image: "رابط الصورة"
+image_alt: ""
+image_caption: ""
+image_credit: ""
+image_license: ""
+image_page: ""
+source_title: "عنوان الأصل"
+source_author: "اسم الكاتب"
+source_site: "جهة النشر"
+source_url: "https://..."
+source_lang: "عن العبرية"
 ---
-نص الترجمة...
 ```

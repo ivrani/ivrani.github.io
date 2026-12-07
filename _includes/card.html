@@ -1,5 +1,0 @@
-<div class="card">{% if include.post.bab %}<a class="tag" href="{{ '/abwab/' | relative_url }}#{{ include.post.bab | slugify }}">{{ include.post.bab }}</a>{% endif %}
-<h2><a href="{{ include.post.url | relative_url }}">{{ include.post.title }}</a></h2>
-<div class="meta">{{ include.post.source_title }}{% if include.post.event_year %} · سنة الحدث: {{ include.post.event_year }}{% endif %}</div>
-<p>{{ include.post.excerpt | strip_html | truncatewords: 40 }}</p>
-<div class="src">◆ ترجمة بتصرف</div></div>

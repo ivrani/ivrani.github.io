@@ -11,6 +11,7 @@ plugins:
 exclude:
   - README.md
   - Gemfile
+  - EDITORIAL.md
 timezone: Asia/Qatar
 defaults:
   - scope: {path: "", type: posts}

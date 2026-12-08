@@ -147,8 +147,8 @@ img{max-width:100%;height:auto}
       </header>
       <div class='post-body'><data:post.body/></div>
       <nav class='next-prev'>
-        <b:if cond='data:newerPageUrl'><a expr:href='data:newerPageUrl'>&#171; <data:newerPageTitle/></a><b:else/><span/></b:if>
-        <b:if cond='data:olderPageUrl'><a expr:href='data:olderPageUrl'><data:olderPageTitle/> &#187;</a></b:if>
+        <b:if cond='data:newerPageUrl'><a expr:href='data:newerPageUrl'>&#171; &#1575;&#1604;&#1605;&#1602;&#1575;&#1604;&#1577; &#1575;&#1604;&#1571;&#1581;&#1583;&#1579;</a><b:else/><span/></b:if>
+        <b:if cond='data:olderPageUrl'><a expr:href='data:olderPageUrl'>&#1575;&#1604;&#1605;&#1602;&#1575;&#1604;&#1577; &#1575;&#1604;&#1571;&#1602;&#1583;&#1605; &#187;</a></b:if>
       </nav>
     </article>
     </b:loop>

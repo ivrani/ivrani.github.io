@@ -11,14 +11,19 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    # لا يعمل قبل إضافة مفاتيح Blogger إلى أسرار المستودع
-    if: vars.BLOGGER_BLOG_ID != ''
     steps:
       - uses: actions/checkout@v4
-      - run: pip install --quiet markdown pyyaml
-      - name: نشر المقالات الجديدة على Blogger
+      - name: هل أُضيفت مفاتيح Blogger؟
+        id: keys
         env:
-          BLOGGER_BLOG_ID: ${{ vars.BLOGGER_BLOG_ID }}
+          T: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+        run: echo "ok=$([ -n "$T" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - if: steps.keys.outputs.ok == 'true'
+        run: pip install --quiet markdown pyyaml
+      - name: نشر المقالات الجديدة على Blogger
+        if: steps.keys.outputs.ok == 'true'
+        env:
+          BLOGGER_BLOG_ID: ${{ vars.BLOGGER_BLOG_ID || '3900102291821025408' }}
           BLOGGER_SINCE: ${{ vars.BLOGGER_SINCE }}
           BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
           BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}

@@ -192,7 +192,7 @@ def main():
         title, slug = str(p["title"]).strip(), slug_of(p)
         found = by_slug.get(slug) or by_title.get(title)
         old_url = found and found["slug"] != slug
-        if found and not (refresh or (reslug and old_url)):
+        if found and found["title"] == title and not (refresh or (reslug and old_url)):
             continue
         content = render(cfg, p)
         labels = [str(p["bab"])] if p.get("bab") else []
@@ -204,7 +204,7 @@ def main():
         try:
             if found and not (reslug and old_url):
                 r = request("PATCH", f"{API}/blogs/{blog}/posts/{found['id']}", token,
-                            {"content": content, "labels": labels})
+                            {"title": title, "content": content, "labels": labels})
             else:
                 if found:  # رابط قديم غير مقروء: يُحذف ويُعاد نشره برابط إنجليزي
                     request("DELETE", f"{API}/blogs/{blog}/posts/{found['id']}", token)

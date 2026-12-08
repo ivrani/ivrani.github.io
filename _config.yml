@@ -12,6 +12,7 @@ exclude:
   - README.md
   - Gemfile
   - EDITORIAL.md
+  - _blogger
 timezone: Asia/Qatar
 defaults:
   - scope: {path: "", type: posts}

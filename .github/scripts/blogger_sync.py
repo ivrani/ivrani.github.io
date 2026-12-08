@@ -113,8 +113,9 @@ def render(cfg, meta):
         if meta.get("source_lang"):
             s += f' ({e(meta["source_lang"])})'
         parts.append(f'<aside class="asl"><h2>الأصل</h2><p>{s}.</p></aside>')
-    link = post_url(cfg, meta)
-    parts.append(f'<p class="nushirat">نُشرت أولاً في <a href="{link}">{e(cfg.get("title"))}</a>.</p>')
+    if os.path.basename(os.path.dirname(os.path.abspath(meta["_path"]))) == "_posts":  # المقالات القديمة لها نسخة في الموقع
+        link = post_url(cfg, meta)
+        parts.append(f'<p class="nushirat">نُشرت أولاً في <a href="{link}">{e(cfg.get("title"))}</a>.</p>')
     return "\n".join(parts)
 
 
@@ -179,7 +180,9 @@ def main():
     now = dt.datetime.now(dt.timezone.utc)
     since = os.environ.get("BLOGGER_SINCE", "").strip()
     since_d = dt.date.fromisoformat(since) if since else None
-    posts = [p for p in map(read_post, glob.glob(os.path.join(ROOT, "_posts", "*.md"))) if p]
+    # _posts: أرشيف الموقع القديم؛ _blogger: المقالات الجديدة (لا يبنيها Jekyll، تُنشر في Blogger وحده)
+    files = glob.glob(os.path.join(ROOT, "_posts", "*.md")) + glob.glob(os.path.join(ROOT, "_blogger", "*.md"))
+    posts = [p for p in map(read_post, files) if p]
     due = sorted((p for p in posts if p["_date"] <= now and p.get("published", True) is not False
                   and (not since_d or p["_date"].date() >= since_d)), key=lambda p: p["_date"])
     dry = os.environ.get("DRY_RUN") == "1"

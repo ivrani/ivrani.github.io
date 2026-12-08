@@ -104,12 +104,25 @@ img{max-width:100%;height:auto}
 .post-body .people{display:none}
 .post-body .nushirat{font-size:.8rem;color:var(--muted);text-align:center}
 .pager{display:flex;justify-content:space-between;margin:2rem 0;font-weight:700}
-.side{margin-top:3rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem}
-.side .widget h2{font-family:"Aref Ruqaa",serif;color:var(--accent);font-size:1.4rem;margin:0 0 .4rem;border-bottom:1px solid var(--rule)}
-.side ul{list-style:"\25C6   ";padding-right:1.4rem;margin:0}
-.side li::marker{color:var(--gold);font-size:.7rem}
+.side{margin:3.5rem auto 0;max-width:820px;text-align:center;border:1px solid var(--rule);outline:1px solid var(--rule);outline-offset:4px;padding:1.4rem 1.6rem 1rem;background:rgba(255,255,255,.25)}
 .side .widget{scroll-margin-top:1rem}
 .side .widget-item-control,.side .quickedit{display:none}
+.side .fihris-t{font-family:"Aref Ruqaa",serif;color:var(--ink);font-size:1.6rem;margin:0}
+.side .fihris-t::before,.side .fihris-t::after{content:" \2726  ";color:var(--gold);font-size:1rem}
+.side .fihris-s{color:var(--muted);font-size:.8rem;margin:0 0 .8rem}
+.side .abwab{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;row-gap:.2rem;line-height:2.2}
+.side .abwab a{color:var(--ink);font-size:1.05rem;white-space:nowrap;border-bottom:1px dotted transparent;transition:color .2s,border-color .2s}
+.side .abwab a:hover{color:var(--accent);border-bottom-color:var(--gold);text-decoration:none}
+.side .abwab .sep{color:var(--gold);font-size:.6rem;margin:0 .55rem;vertical-align:middle}
+.side #arshif{margin-top:.8rem;padding-top:.5rem;border-top:1px solid var(--rule);font-size:.8rem;color:var(--muted)}
+.side #arshif a{color:var(--muted);margin:0 .3rem}
+.side #arshif a:hover{color:var(--accent)}
+.lead .lead-body .people,.lead .lead-body .subtitle{display:none}
+.lead .excerpt,.card .excerpt{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;text-align:justify;margin:.3rem 0}
+.lead .excerpt{-webkit-line-clamp:3}
+.card .excerpt{-webkit-line-clamp:3;font-size:.95rem}
+.card .subtitle,.card .people{display:none}
+.post-body > .excerpt{display:none}
 .status-msg{text-align:center;color:var(--muted);margin-bottom:1.5rem}
 .lead .lead-img,.card .card-img{background:var(--paper2)}
 ]]></b:skin>
@@ -162,7 +175,8 @@ img{max-width:100%;height:auto}
           <span class='label'>&#1571;&#1581;&#1583;&#1579; &#1575;&#1604;&#1571;&#1608;&#1585;&#1575;&#1602;</span>
           <b:loop index='j' values='data:post.labels' var='label'><b:if cond='data:j == 0'><a class='bab' expr:href='data:label.url'><data:label.name/></a></b:if></b:loop>
           <h2><a expr:href='data:post.url'><data:post.title/></a></h2>
-          <p class='excerpt'><data:post.snippets.long/></p>
+          <p class='subtitle lead-sub'/>
+          <div class='lead-body'><data:post.body/></div>
           <a class='more' expr:href='data:post.url'>&#1578;&#1578;&#1605;&#1617;&#1577; &#1575;&#1604;&#1605;&#1602;&#1575;&#1604;&#1577; &#8592;</a>
         </section>
         <div class='orn wide'>&#10022; &#10022; &#10022;</div>
@@ -175,7 +189,7 @@ img{max-width:100%;height:auto}
           <b:if cond='data:post.featuredImage'><a expr:href='data:post.url'><img class='card-img' expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 640, &quot;16:9&quot;)' loading='lazy'/></a></b:if>
           <b:loop index='j' values='data:post.labels' var='label'><b:if cond='data:j == 0'><a class='bab' expr:href='data:label.url'><data:label.name/></a></b:if></b:loop>
           <h3><a expr:href='data:post.url'><data:post.title/></a></h3>
-          <p><data:post.snippets.short/></p>
+          <div class='card-body'><data:post.body/></div>
           <span class='date ardate' expr:data-iso='data:post.date.iso8601'><data:post.date/></span>
         </article>
       </b:if>
@@ -200,8 +214,9 @@ img{max-width:100%;height:auto}
 </b:widget-settings>
 <b:includable id='main'>
   <div id='abwab'>
-  <h2><data:title/></h2>
-  <ul><b:loop values='data:labels' var='label'><li><a expr:href='data:label.url'><data:label.name/></a> <small class='date'>(<data:label.count/>)</small></li></b:loop></ul>
+  <h2 class='fihris-t'>&#1601;&#1607;&#1585;&#1587; &#1575;&#1604;&#1571;&#1576;&#1608;&#1575;&#1576;</h2>
+  <p class='fihris-s'>&#1605;&#1606; &#1571;&#1610;&#1617; &#1576;&#1575;&#1576;&#1613; &#1578;&#1583;&#1582;&#1615;&#1604; &#1575;&#1604;&#1571;&#1608;&#1585;&#1575;&#1602;&#1567;</p>
+  <div class='abwab'><b:loop index='k' values='data:labels' var='label'><b:if cond='data:k != 0'><span class='sep'>&#9670;</span></b:if><a expr:href='data:label.url'><data:label.name/></a></b:loop></div>
   </div>
 </b:includable>
 </b:widget>
@@ -218,10 +233,7 @@ img{max-width:100%;height:auto}
   <b:widget-setting name='frequency'>MONTHLY</b:widget-setting>
 </b:widget-settings>
 <b:includable id='main'>
-  <div id='arshif'>
-  <h2><data:title/></h2>
-  <ul><b:loop values='data:data' var='i'><li><a expr:href='data:i.url'><data:i.name/></a> <small class='date'>(<data:i.post-count/>)</small></li></b:loop></ul>
-  </div>
+  <div id='arshif'>&#1605;&#1606; &#1575;&#1604;&#1571;&#1585;&#1588;&#1610;&#1601;: <b:loop index='k' values='data:data' var='i'><b:if cond='data:k != 0'> &#183; </b:if><a expr:href='data:i.url'><data:i.name/></a></b:loop></div>
 </b:includable>
 </b:widget>
 </b:section>
@@ -242,6 +254,10 @@ img{max-width:100%;height:auto}
     var s=b.querySelector('.subtitle'); if(s) h.insertAdjacentElement('afterend', s);
     var p=b.querySelector('.people'), by=a.querySelector('header .byline');
     if(p&&by){ by.appendChild(document.createTextNode(' · '+p.textContent)); p.remove(); }
+  });
+  document.querySelectorAll('.lead').forEach(function(l){
+    var s=l.querySelector('.lead-body .subtitle'), d=l.querySelector('.lead-sub');
+    if(d){ if(s) d.textContent=s.textContent; else d.remove(); }
   });
   document.querySelectorAll('.ardate[data-iso]').forEach(function(e){var d=new Date(e.getAttribute('data-iso')); if(!isNaN(d)) e.textContent=f(d);});
 })();

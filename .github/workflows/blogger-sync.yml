@@ -1,0 +1,31 @@
+name: النشر على Blogger
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: blogger-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: هل أُضيفت مفاتيح Blogger؟
+        id: keys
+        env:
+          T: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+        run: echo "ok=$([ -n "$T" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - if: steps.keys.outputs.ok == 'true'
+        run: pip install --quiet markdown pyyaml
+      - name: نشر المقالات الجديدة على Blogger
+        if: steps.keys.outputs.ok == 'true'
+        env:
+          BLOGGER_BLOG_ID: ${{ vars.BLOGGER_BLOG_ID || '3900102291821025408' }}
+          BLOGGER_SINCE: ${{ vars.BLOGGER_SINCE }}
+          BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+          BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+          BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+        run: python3 .github/scripts/blogger_sync.py

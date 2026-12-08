@@ -79,6 +79,10 @@ def render(cfg, meta):
         parts.append(f'<p class="subtitle">{e(meta["subtitle"])}</p>')
     if meta.get("people"):
         parts.append(f'<p class="people">{e(meta["people"])}</p>')
+    # مقتطف قصير للرئيسية والبطاقات، ثم فاصل «تتمّة» (يُخفى المقتطف في صفحة المقالة)
+    words = re.sub(r"[#>*_`\[\]]|\(http[^)]*\)", "", meta["_body"]).split()
+    parts.append(f'<p class="excerpt">{e(" ".join(words[:40]))}…</p>')
+    parts.append("<!--more-->")
     if meta.get("image"):
         style = ""
         if meta.get("image_fit"):

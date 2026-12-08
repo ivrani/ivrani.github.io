@@ -110,7 +110,7 @@ img{max-width:100%;height:auto}
 .side .fihris-t{font-family:"Aref Ruqaa",serif;color:var(--ink);font-size:1.6rem;margin:0}
 .side .fihris-t::before,.side .fihris-t::after{content:" \2726  ";color:var(--gold);font-size:1rem}
 .side .fihris-s{color:var(--muted);font-size:.8rem;margin:0 0 .8rem}
-.side .abwab{line-height:2.4}
+.side .abwab{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;row-gap:.2rem;line-height:2.2}
 .side .abwab a{color:var(--ink);font-size:1.05rem;white-space:nowrap;border-bottom:1px dotted transparent;transition:color .2s,border-color .2s}
 .side .abwab a:hover{color:var(--accent);border-bottom-color:var(--gold);text-decoration:none}
 .side .abwab .sep{color:var(--gold);font-size:.6rem;margin:0 .55rem;vertical-align:middle}

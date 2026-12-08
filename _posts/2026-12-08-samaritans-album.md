@@ -8,6 +8,7 @@ image: "https://commons.wikimedia.org/wiki/Special:FilePath/High_Priest_and_Levi
 image_alt: "الكاهن الأكبر واللاويون في طقس الفصح السامري على جبل جرزيم"
 image_caption: "الكاهن الأكبر واللاويون يقيمون طقس الفصح السامري على جبل جرزيم"
 image_credit: "ويكيميديا كومنز"
+image_position: "center 85%"
 image_page: "https://commons.wikimedia.org/wiki/File:High_Priest_and_Levites_Officiating_at_the_Samaritan_Passover,_Mt._Gerizim.jpg"
 source_title: "A Rare Photo Album Reveals the Lives of the Samaritans in Early 20th Century Nablus"
 source_author: "حين ملول"

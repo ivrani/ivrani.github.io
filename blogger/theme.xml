@@ -123,6 +123,20 @@ img{max-width:100%;height:auto}
 .card .excerpt{-webkit-line-clamp:3;font-size:.95rem}
 .card .subtitle,.card .people{display:none}
 .post-body > .excerpt{display:none}
+.grid2{grid-template-columns:repeat(2,1fr);gap:2rem 2.5rem}
+.grid2 .card h3{font-size:1.4rem}
+.sijill{max-width:760px;margin:2.5rem auto 0}
+.sijill-t{text-align:center;font-family:"Aref Ruqaa",serif;font-size:1.5rem;color:var(--ink);margin:0 0 .6rem}
+.sijill-t::before,.sijill-t::after{content:" \2726  ";color:var(--gold);font-size:.9rem}
+.fihrist{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.fihrist li{border-bottom:1px solid var(--rule)}
+.fihrist a{display:flex;align-items:baseline;gap:.6rem;padding:.45rem .2rem;color:var(--ink)}
+.fihrist a:hover{text-decoration:none;color:var(--accent);background:rgba(255,255,255,.25)}
+.fihrist .ft{font-size:1.05rem;line-height:1.7}
+.fihrist .fb{color:var(--gold);font-size:.75rem;margin-left:.6rem}
+.fihrist .fd{flex:1;border-bottom:1px dotted var(--rule);transform:translateY(-.3rem);min-width:1.5rem}
+.fihrist .date{white-space:nowrap}
+@media (max-width:640px){.grid2{grid-template-columns:1fr}.fihrist .fd{display:none}.fihrist a{flex-wrap:wrap}}
 .status-msg{text-align:center;color:var(--muted);margin-bottom:1.5rem}
 .lead .lead-img,.card .card-img{background:var(--paper2)}
 ]]></b:skin>
@@ -182,9 +196,10 @@ img{max-width:100%;height:auto}
         <div class='orn wide'>&#10022; &#10022; &#10022;</div>
       </b:if>
     </b:loop>
-    <section class='grid'>
+    <b:if cond='data:view.isHomepage'>
+    <section class='grid grid2'>
     <b:loop index='i' values='data:posts' var='post'>
-      <b:if cond='data:i != 0 or not data:view.isHomepage'>
+      <b:if cond='data:i &gt;= 1 and data:i &lt;= 4'>
         <article class='card'>
           <b:if cond='data:post.featuredImage'><a expr:href='data:post.url'><img class='card-img' expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 640, &quot;16:9&quot;)' loading='lazy'/></a></b:if>
           <b:loop index='j' values='data:post.labels' var='label'><b:if cond='data:j == 0'><a class='bab' expr:href='data:label.url'><data:label.name/></a></b:if></b:loop>
@@ -194,6 +209,17 @@ img{max-width:100%;height:auto}
         </article>
       </b:if>
     </b:loop>
+    </section>
+    </b:if>
+    <section class='sijill'>
+      <b:if cond='data:view.isHomepage'><h2 class='sijill-t'>&#1605;&#1606; &#1587;&#1575;&#1574;&#1585; &#1575;&#1604;&#1571;&#1608;&#1585;&#1575;&#1602;</h2></b:if>
+      <ol class='fihrist'>
+      <b:loop index='i' values='data:posts' var='post'>
+        <b:if cond='not data:view.isHomepage or (data:i &gt;= 5 and data:i &lt;= 12)'>
+          <li><a expr:href='data:post.url'><span class='ft'><b:loop index='j' values='data:post.labels' var='label'><b:if cond='data:j == 0'><small class='fb'><data:label.name/></small></b:if></b:loop><data:post.title/></span><span class='fd'/><span class='date ardate' expr:data-iso='data:post.date.iso8601'><data:post.date/></span></a></li>
+        </b:if>
+      </b:loop>
+      </ol>
     </section>
     <div class='pager'>
       <b:if cond='data:newerPageUrl'><a expr:href='data:newerPageUrl'>&#171; &#1575;&#1604;&#1571;&#1581;&#1583;&#1579;</a><b:else/><span/></b:if>

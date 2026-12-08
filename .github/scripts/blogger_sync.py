@@ -76,6 +76,8 @@ def render(cfg, meta):
     parts = []
     if meta.get("subtitle"):
         parts.append(f'<p class="subtitle">{e(meta["subtitle"])}</p>')
+    if meta.get("people"):
+        parts.append(f'<p class="people">{e(meta["people"])}</p>')
     if meta.get("image"):
         style = ""
         if meta.get("image_fit"):

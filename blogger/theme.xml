@@ -98,7 +98,8 @@ nav a{color:var(--ink);margin:0 1rem;font-weight:700}
 img{max-width:100%;height:auto}
 
 /* إضافات Blogger */
-.maqala .post-body .subtitle{text-align:center;margin:-.4rem 0 1rem}
+.maqala header .subtitle{margin:0}
+.post-body .people{display:none}
 .post-body .nushirat{font-size:.8rem;color:var(--muted);text-align:center}
 .pager{display:flex;justify-content:space-between;margin:2rem 0;font-weight:700}
 .side{margin-top:3rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem}
@@ -233,6 +234,13 @@ img{max-width:100%;height:auto}
   var f=function(d){return d.toLocaleDateString('ar-u-nu-latn',{day:'numeric',month:'long',year:'numeric'});};
   var t=document.getElementById('today'); if(t) t.textContent=f(new Date());
   var y=document.getElementById('year'); if(y) y.textContent=new Date().getFullYear();
+  document.querySelectorAll('.maqala').forEach(function(a){
+    var h=a.querySelector('header h1'), b=a.querySelector('.post-body');
+    if(!h||!b) return;
+    var s=b.querySelector('.subtitle'); if(s) h.insertAdjacentElement('afterend', s);
+    var p=b.querySelector('.people'), by=a.querySelector('header .byline');
+    if(p&&by){ by.appendChild(document.createTextNode(' · '+p.textContent)); p.remove(); }
+  });
   document.querySelectorAll('.ardate[data-iso]').forEach(function(e){var d=new Date(e.getAttribute('data-iso')); if(!isNaN(d)) e.textContent=f(d);});
 })();
 //]]>

@@ -17,6 +17,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.parse
 import urllib.request
 
@@ -107,6 +108,10 @@ def render(cfg, meta):
     return "\n".join(parts)
 
 
+class RateLimited(Exception):
+    pass
+
+
 def request(method, url, token=None, data=None, form=False):
     headers = {}
     body = None
@@ -124,6 +129,8 @@ def request(method, url, token=None, data=None, form=False):
         with urllib.request.urlopen(req, timeout=60) as r:
             return json.loads(r.read() or b"{}")
     except urllib.error.HTTPError as err:
+        if err.code == 429:
+            raise RateLimited()
         sys.exit(f"خطأ {err.code} من {url.split('?')[0]}: {err.read().decode(errors='replace')[:800]}")
 
 
@@ -178,7 +185,13 @@ def main():
         if dry:
             print("سيُنشر:", title, p["_date"].isoformat())
             continue
-        r = request("POST", f"{API}/blogs/{blog}/posts/?isDraft=false", token, body)
+        if count:
+            time.sleep(int(os.environ.get("BLOGGER_DELAY", "20")))
+        try:
+            r = request("POST", f"{API}/blogs/{blog}/posts/?isDraft=false", token, body)
+        except RateLimited:
+            print("بلغنا حدّ Blogger المؤقت؛ يُستكمل الباقي في التشغيل القادم.")
+            break
         print("نُشر:", title, "→", r.get("url"))
         count += 1
     print(f"تم. نُشر {count} مقال(ات) جديدة على Blogger.")

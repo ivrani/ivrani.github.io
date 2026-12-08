@@ -9,6 +9,7 @@
 اختيارية:
   BLOGGER_SINCE  تاريخ (YYYY-MM-DD) لا يُنشر ما قبله، لتفادي نقل الأرشيف القديم.
   DRY_RUN=1      يطبع ما سيُنشر دون نشر.
+  BLOGGER_REFRESH=1  يعيد كتابة محتوى المقالات المنشورة سابقاً بالبنية الحالية.
 """
 import datetime as dt
 import glob
@@ -17,6 +18,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.parse
 import urllib.request
 
@@ -70,25 +72,30 @@ def e(s):
 
 
 def render(cfg, meta):
-    parts = ['<div dir="rtl" style="text-align:right">']
+    """بنية مطابقة لصفحة المقالة في الموقع، يكسوها قالب blogger/theme.xml."""
+    parts = []
     if meta.get("subtitle"):
-        parts.append(f'<p><b>{e(meta["subtitle"])}</b></p>')
+        parts.append(f'<p class="subtitle">{e(meta["subtitle"])}</p>')
+    if meta.get("people"):
+        parts.append(f'<p class="people">{e(meta["people"])}</p>')
     if meta.get("image"):
+        style = ""
+        if meta.get("image_fit"):
+            style = f' style="object-fit:{e(meta["image_fit"])};object-position:{e(meta.get("image_position") or "center")}"'
+        elif meta.get("image_position"):
+            style = f' style="object-position:{e(meta["image_position"])}"'
         cap = e(meta.get("image_caption"))
         if meta.get("image_credit"):
             credit = e(meta["image_credit"])
             if meta.get("image_page"):
                 credit = f'<a href="{e(meta["image_page"])}" target="_blank" rel="noopener">{credit}</a>'
             lic = f'، رخصة {e(meta["image_license"])}' if meta.get("image_license") else ""
-            cap += f' <span style="color:#777">(تصوير: {credit}{lic})</span>'
+            cap += f' <span class="credit">(تصوير: {credit}{lic})</span>'
         parts.append(
-            '<div class="separator" style="clear:both;text-align:center">'
-            f'<img src="{e(absolute(cfg, meta["image"]))}" alt="{e(meta.get("image_alt"))}" '
-            'style="max-width:100%;height:auto" /></div>'
+            f'<figure class="sura"><img src="{e(absolute(cfg, meta["image"]))}"{style} '
+            f'alt="{e(meta.get("image_alt"))}" /><figcaption>{cap}</figcaption></figure>'
         )
-        if cap:
-            parts.append(f'<p style="text-align:center;font-size:90%">{cap}</p>')
-    parts.append(markdown.markdown(meta["_body"], extensions=["extra"]))
+    parts.append('<div class="matn">\n' + markdown.markdown(meta["_body"], extensions=["extra"]) + '\n</div>')
     if meta.get("source_title"):
         st = e(meta["source_title"])
         if meta.get("source_url"):
@@ -100,11 +107,14 @@ def render(cfg, meta):
             s += f'، منشورة في {e(meta["source_site"])}'
         if meta.get("source_lang"):
             s += f' ({e(meta["source_lang"])})'
-        parts.append(f"<hr /><h3>الأصل</h3><p>{s}.</p>")
+        parts.append(f'<aside class="asl"><h2>الأصل</h2><p>{s}.</p></aside>')
     link = post_url(cfg, meta)
-    parts.append(f'<p>نُشرت أولاً في <a href="{link}">{e(cfg.get("title"))}</a>.</p>')
-    parts.append("</div>")
+    parts.append(f'<p class="nushirat">نُشرت أولاً في <a href="{link}">{e(cfg.get("title"))}</a>.</p>')
     return "\n".join(parts)
+
+
+class RateLimited(Exception):
+    pass
 
 
 def request(method, url, token=None, data=None, form=False):
@@ -124,6 +134,8 @@ def request(method, url, token=None, data=None, form=False):
         with urllib.request.urlopen(req, timeout=60) as r:
             return json.loads(r.read() or b"{}")
     except urllib.error.HTTPError as err:
+        if err.code == 429:
+            raise RateLimited()
         sys.exit(f"خطأ {err.code} من {url.split('?')[0]}: {err.read().decode(errors='replace')[:800]}")
 
 
@@ -137,14 +149,15 @@ def access_token():
     return r["access_token"]
 
 
-def existing_titles(token, blog):
-    titles, page = set(), None
+def existing_posts(token, blog):
+    titles, page = {}, None
     while True:
         q = {"fetchBodies": "false", "maxResults": "500", "status": ["live", "scheduled", "draft"]}
         if page:
             q["pageToken"] = page
         r = request("GET", f"{API}/blogs/{blog}/posts?" + urllib.parse.urlencode(q, doseq=True), token)
-        titles |= {html.unescape(p["title"]).strip() for p in r.get("items", [])}
+        for p in r.get("items", []):
+            titles[html.unescape(p["title"]).strip()] = p["id"]
         page = r.get("nextPageToken")
         if not page:
             return titles
@@ -161,11 +174,12 @@ def main():
     dry = os.environ.get("DRY_RUN") == "1"
     blog = os.environ.get("BLOGGER_BLOG_ID", "")
     token = None if dry else access_token()
-    done = set() if dry else existing_titles(token, blog)
+    done = {} if dry else existing_posts(token, blog)
+    refresh = os.environ.get("BLOGGER_REFRESH") == "1"
     count = 0
     for p in due:
         title = str(p["title"]).strip()
-        if title in done:
+        if title in done and not refresh:
             continue
         body = {
             "kind": "blogger#post",
@@ -178,7 +192,17 @@ def main():
         if dry:
             print("سيُنشر:", title, p["_date"].isoformat())
             continue
-        r = request("POST", f"{API}/blogs/{blog}/posts/?isDraft=false", token, body)
+        if count:
+            time.sleep(int(os.environ.get("BLOGGER_DELAY", "20")))
+        try:
+            if title in done:
+                r = request("PATCH", f"{API}/blogs/{blog}/posts/{done[title]}", token,
+                            {"content": body["content"], "labels": body.get("labels", [])})
+            else:
+                r = request("POST", f"{API}/blogs/{blog}/posts/?isDraft=false", token, body)
+        except RateLimited:
+            print("بلغنا حدّ Blogger المؤقت؛ يُستكمل الباقي في التشغيل القادم.")
+            break
         print("نُشر:", title, "→", r.get("url"))
         count += 1
     print(f"تم. نُشر {count} مقال(ات) جديدة على Blogger.")

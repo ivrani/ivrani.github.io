@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' b:templateVersion='1.0.0' dir='rtl' lang='ar' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+<meta content='width=device-width, initial-scale=1' name='viewport'/>
+<b:include data='blog' name='all-head-content'/>
+<title><b:if cond='data:view.isSingleItem'><data:view.title.escaped/> · </b:if><data:blog.title.escaped/></title>
+<link href='https://fonts.googleapis.com' rel='preconnect'/>
+<link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
+<link href='https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&amp;family=Aref+Ruqaa:wght@400;700&amp;display=swap' rel='stylesheet'/>
+<b:skin version='1.0.0'><![CDATA[
+/* قالب «أوراق عبرية» لـ Blogger: منقول عن تصميم ivrani.github.io */
+:root{
+  --paper:#ece3cc; --paper2:#e4d8bb; --ink:#1b2a44; --muted:#6a6250;
+  --accent:#1b4f9c; --gold:#a8842f; --rule:#c7b88f;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#131a26; --paper2:#18202e; --ink:#e9e2cf; --muted:#a9a596;
+  --accent:#86aef0; --gold:#d4b062; --rule:#34405a;}}
+*{box-sizing:border-box}
+html{font-size:19px}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Amiri","Traditional Arabic",serif;line-height:2;
+  background-image:radial-gradient(rgba(120,90,40,.05) 1px,transparent 1px);background-size:4px 4px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.frame{max-width:980px;margin:0 auto;padding:0 1.2rem}
+/* الترويسة */
+.masthead{border-top:6px solid var(--accent);border-bottom:3px double var(--ink);margin-bottom:2rem;background:var(--paper2)}
+.masthead .frame{text-align:center;padding-top:.6rem;padding-bottom:.4rem}
+.meta-row{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);
+  border-bottom:1px solid var(--rule);padding-bottom:.2rem}
+.logo{display:block;font-family:"Aref Ruqaa",serif;font-size:3.6rem;line-height:1.5;color:var(--ink);margin-top:.3rem}
+.logo:hover{text-decoration:none;color:var(--accent)}
+.tagline{margin:0;color:var(--muted);font-size:.95rem}
+nav{margin-top:.6rem;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:.15rem 0}
+nav a{color:var(--ink);margin:0 1rem;font-weight:700}
+/* زخارف */
+.orn{text-align:center;color:var(--gold);font-size:1.6rem;margin:.6rem 0}
+.orn.wide{letter-spacing:1rem;margin:2rem 0}
+.center{text-align:center}
+.bab{display:inline-block;font-size:.8rem;color:var(--paper);background:var(--accent);padding:0 .6rem;border-radius:2px}
+.bab:hover{text-decoration:none;opacity:.85}
+.date{color:var(--muted);font-size:.8rem}
+.more{font-weight:700}
+/* مقالة اليوم */
+.lead{border:1px solid var(--rule);outline:1px solid var(--rule);outline-offset:4px;padding:1.5rem 2rem;background:rgba(255,255,255,.35)}
+.lead .label{float:left;font-family:"Aref Ruqaa",serif;color:var(--gold);font-size:1.1rem}
+.lead h2{font-size:2.2rem;line-height:1.6;margin:.4rem 0}
+.lead h2 a{color:var(--ink)}
+.subtitle{color:var(--muted);font-style:italic;margin:0}
+.excerpt{text-align:justify}
+/* البطاقات */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem}
+.card{border-top:3px solid var(--ink);padding-top:.6rem}
+.card h3{font-size:1.3rem;line-height:1.6;margin:.3rem 0}
+.card h3 a{color:var(--ink)}
+.card p{margin:.2rem 0;text-align:justify;font-size:.95rem}
+/* صفحة المقالة */
+.maqala{max-width:720px;margin:0 auto}
+.maqala header{text-align:center}
+.maqala h1{font-size:2.5rem;line-height:1.5;margin:.6rem 0 .2rem}
+.byline{color:var(--muted);font-size:.85rem}
+.matn{text-align:justify;font-size:1.1rem}
+.matn p{margin:0 0 1.1rem;text-indent:1.5rem}
+.matn h2{font-family:"Aref Ruqaa",serif;font-size:1.5rem;color:var(--accent);text-align:center;margin:2rem 0 .6rem}
+.matn h2::before,.matn h2::after{content:" ❖ ";color:var(--gold);font-size:.9rem}
+.matn blockquote{margin:1.2rem 2rem;padding:.4rem 1.2rem;border-right:3px solid var(--gold);background:rgba(165,120,42,.07)}
+.matn blockquote p{text-indent:0}
+.asl{margin-top:2.5rem;border:1px dashed var(--rule);padding:.6rem 1.2rem;font-size:.9rem;background:var(--paper2)}
+.asl h2{font-size:1rem;margin:0;color:var(--gold)}
+.asl p{margin:.2rem 0}
+.asl a{direction:ltr;unicode-bidi:embed}
+.next-prev{display:flex;justify-content:space-between;margin:2rem 0;font-size:.9rem;gap:1rem}
+/* الأبواب والأرشيف */
+.page-title{text-align:center;font-family:"Aref Ruqaa",serif;font-size:2.4rem}
+.bab-sec{border-top:1px solid var(--rule);padding-top:.6rem;margin-bottom:1.5rem}
+.bab-sec h2,.month{color:var(--accent);margin:0}
+.bab-sec{scroll-margin-top:1rem}
+.bab-sec small{color:var(--muted);font-size:.8rem}
+.desc{color:var(--muted);margin:0 0 .4rem}
+.list{list-style:"◆  ";padding-right:1.4rem}
+.list li::marker{color:var(--gold);font-size:.7rem}
+.empty{color:var(--muted)}
+.foot{text-align:center;color:var(--muted);font-size:.85rem;border-top:3px double var(--ink);margin-top:3rem;padding-bottom:2rem}
+.foot p{margin:.2rem 0}
+@media (max-width:640px){
+  html{font-size:17px}.logo{font-size:2.6rem}nav a{margin:0 .4rem}
+  .lead{padding:1rem}.lead h2{font-size:1.7rem}.maqala h1{font-size:1.9rem}
+}
+/* الصور: مقاس موحّد 16:9 */
+.sura{margin:1rem auto 2rem;max-width:640px;text-align:center}
+.sura img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--rule);padding:3px;background:var(--paper2)}
+.sura figcaption{font-size:.7rem;line-height:1.6;color:var(--muted);margin-top:.35rem}
+.sura .credit{font-size:.65rem;opacity:.85}
+.lead-img{display:block;width:100%;max-width:640px;margin:0 auto .6rem;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--rule)}
+.card-img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--rule);margin-top:.4rem}
+img{max-width:100%;height:auto}
+
+/* إضافات Blogger */
+.maqala header .subtitle{margin:0}
+.post-body .people{display:none}
+.post-body .nushirat{font-size:.8rem;color:var(--muted);text-align:center}
+.pager{display:flex;justify-content:space-between;margin:2rem 0;font-weight:700}
+.side{margin-top:3rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem}
+.side .widget h2{font-family:"Aref Ruqaa",serif;color:var(--accent);font-size:1.4rem;margin:0 0 .4rem;border-bottom:1px solid var(--rule)}
+.side ul{list-style:"◆  ";padding-right:1.4rem;margin:0}
+.side li::marker{color:var(--gold);font-size:.7rem}
+.side .widget{scroll-margin-top:1rem}
+.side .widget-item-control,.side .quickedit{display:none}
+.status-msg{text-align:center;color:var(--muted);margin-bottom:1.5rem}
+.lead .lead-img,.card .card-img{background:var(--paper2)}
+]]></b:skin>
+</head>
+<body>
+<header class='masthead'>
+  <div class='frame'>
+    <div class='meta-row'><span>&#10022;</span><span id='today'/></div>
+    <a class='logo' expr:href='data:blog.homepageUrl'><data:blog.title/></a>
+    <b:if cond='data:blog.description'><p class='tagline'><data:blog.description/></p></b:if>
+    <nav>
+      <a expr:href='data:blog.homepageUrl'>&#1575;&#1604;&#1585;&#1574;&#1610;&#1587;&#1610;&#1577;</a>
+      <a href='#abwab'>&#1575;&#1604;&#1571;&#1576;&#1608;&#1575;&#1576;</a>
+      <a href='#arshif'>&#1575;&#1604;&#1571;&#1585;&#1588;&#1610;&#1601;</a>
+      <a href='https://ivrani.github.io/about/'>&#1593;&#1606; &#1575;&#1604;&#1605;&#1583;&#1608;&#1606;&#1577;</a>
+    </nav>
+  </div>
+</header>
+<main class='frame'>
+<b:section class='main' id='main' maxwidgets='1' showaddelement='no'>
+<b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2' visible='true'>
+<b:widget-settings>
+  <b:widget-setting name='showDateHeader'>false</b:widget-setting>
+</b:widget-settings>
+<b:includable id='main'>
+  <b:if cond='data:view.isSearch or data:view.isLabelSearch or data:view.isArchive'>
+    <h1 class='page-title'><b:if cond='data:view.isLabelSearch'><data:view.search.label/><b:else/><data:view.title/></b:if></h1>
+  </b:if>
+  <b:if cond='data:view.isSingleItem'>
+    <b:loop values='data:posts' var='post'>
+    <article class='maqala'>
+      <header>
+        <b:if cond='data:post.labels'><b:loop index='j' values='data:post.labels' var='label'><b:if cond='data:j == 0'><a class='bab' expr:href='data:label.url'><data:label.name/></a></b:if></b:loop></b:if>
+        <h1><data:post.title/></h1>
+        <p class='byline'><span class='ardate' expr:data-iso='data:post.date.iso8601'><data:post.date/></span></p>
+        <div class='orn'>&#10022;</div>
+      </header>
+      <div class='post-body'><data:post.body/></div>
+      <nav class='next-prev'>
+        <b:if cond='data:newerPageUrl'><a expr:href='data:newerPageUrl'>&#171; <data:newerPageTitle/></a><b:else/><span/></b:if>
+        <b:if cond='data:olderPageUrl'><a expr:href='data:olderPageUrl'><data:olderPageTitle/> &#187;</a></b:if>
+      </nav>
+    </article>
+    </b:loop>
+  <b:else/>
+    <b:loop index='i' values='data:posts' var='post'>
+      <b:if cond='data:i == 0 and data:view.isHomepage'>
+        <section class='lead'>
+          <b:if cond='data:post.featuredImage'><a expr:href='data:post.url'><img class='lead-img' expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 1280, &quot;16:9&quot;)'/></a></b:if>
+          <span class='label'>&#1571;&#1581;&#1583;&#1579; &#1575;&#1604;&#1571;&#1608;&#1585;&#1575;&#1602;</span>
+          <b:loop index='j' values='data:post.labels' var='label'><b:if cond='data:j == 0'><a class='bab' expr:href='data:label.url'><data:label.name/></a></b:if></b:loop>
+          <h2><a expr:href='data:post.url'><data:post.title/></a></h2>
+          <p class='excerpt'><data:post.snippets.long/></p>
+          <a class='more' expr:href='data:post.url'>&#1578;&#1578;&#1605;&#1617;&#1577; &#1575;&#1604;&#1605;&#1602;&#1575;&#1604;&#1577; &#8592;</a>
+        </section>
+        <div class='orn wide'>&#10022; &#10022; &#10022;</div>
+      </b:if>
+    </b:loop>
+    <section class='grid'>
+    <b:loop index='i' values='data:posts' var='post'>
+      <b:if cond='data:i != 0 or not data:view.isHomepage'>
+        <article class='card'>
+          <b:if cond='data:post.featuredImage'><a expr:href='data:post.url'><img class='card-img' expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 640, &quot;16:9&quot;)' loading='lazy'/></a></b:if>
+          <b:loop index='j' values='data:post.labels' var='label'><b:if cond='data:j == 0'><a class='bab' expr:href='data:label.url'><data:label.name/></a></b:if></b:loop>
+          <h3><a expr:href='data:post.url'><data:post.title/></a></h3>
+          <p><data:post.snippets.short/></p>
+          <span class='date ardate' expr:data-iso='data:post.date.iso8601'><data:post.date/></span>
+        </article>
+      </b:if>
+    </b:loop>
+    </section>
+    <div class='pager'>
+      <b:if cond='data:newerPageUrl'><a expr:href='data:newerPageUrl'>&#171; &#1575;&#1604;&#1571;&#1581;&#1583;&#1579;</a><b:else/><span/></b:if>
+      <b:if cond='data:olderPageUrl'><a expr:href='data:olderPageUrl'>&#1575;&#1604;&#1571;&#1602;&#1583;&#1605; &#187;</a></b:if>
+    </div>
+  </b:if>
+</b:includable>
+</b:widget>
+</b:section>
+<b:section class='side' id='side' showaddelement='yes'>
+<b:widget id='Label1' locked='false' title='&#1575;&#1604;&#1571;&#1576;&#1608;&#1575;&#1576;' type='Label' version='2' visible='true'>
+<b:widget-settings>
+  <b:widget-setting name='sorting'>ALPHA</b:widget-setting>
+  <b:widget-setting name='display'>LIST</b:widget-setting>
+  <b:widget-setting name='selectedLabelsList'/>
+  <b:widget-setting name='showType'>ALL</b:widget-setting>
+  <b:widget-setting name='showFreqNumbers'>true</b:widget-setting>
+</b:widget-settings>
+<b:includable id='main'>
+  <div id='abwab'>
+  <h2><data:title/></h2>
+  <ul><b:loop values='data:labels' var='label'><li><a expr:href='data:label.url'><data:label.name/></a> <small class='date'>(<data:label.count/>)</small></li></b:loop></ul>
+  </div>
+</b:includable>
+</b:widget>
+<b:widget id='BlogArchive1' locked='false' title='&#1575;&#1604;&#1571;&#1585;&#1588;&#1610;&#1601;' type='BlogArchive' version='2' visible='true'>
+<b:widget-settings>
+  <b:widget-setting name='showStyle'>FLAT</b:widget-setting>
+  <b:widget-setting name='yearPattern'>yyyy</b:widget-setting>
+  <b:widget-setting name='showWeekEnd'>true</b:widget-setting>
+  <b:widget-setting name='monthPattern'>MMMM yyyy</b:widget-setting>
+  <b:widget-setting name='dayPattern'>MMM dd</b:widget-setting>
+  <b:widget-setting name='weekPattern'>MM/dd</b:widget-setting>
+  <b:widget-setting name='chronological'>false</b:widget-setting>
+  <b:widget-setting name='showPosts'>false</b:widget-setting>
+  <b:widget-setting name='frequency'>MONTHLY</b:widget-setting>
+</b:widget-settings>
+<b:includable id='main'>
+  <div id='arshif'>
+  <h2><data:title/></h2>
+  <ul><b:loop values='data:data' var='i'><li><a expr:href='data:i.url'><data:i.name/></a> <small class='date'>(<data:i.post-count/>)</small></li></b:loop></ul>
+  </div>
+</b:includable>
+</b:widget>
+</b:section>
+</main>
+<footer class='frame foot'>
+  <div class='orn'>&#10022;</div>
+  <p><data:blog.title/> · <span id='year'/></p>
+</footer>
+<script>
+//<![CDATA[
+(function(){
+  var f=function(d){return d.toLocaleDateString('ar-u-nu-latn',{day:'numeric',month:'long',year:'numeric'});};
+  var t=document.getElementById('today'); if(t) t.textContent=f(new Date());
+  var y=document.getElementById('year'); if(y) y.textContent=new Date().getFullYear();
+  document.querySelectorAll('.maqala').forEach(function(a){
+    var h=a.querySelector('header h1'), b=a.querySelector('.post-body');
+    if(!h||!b) return;
+    var s=b.querySelector('.subtitle'); if(s) h.insertAdjacentElement('afterend', s);
+    var p=b.querySelector('.people'), by=a.querySelector('header .byline');
+    if(p&&by){ by.appendChild(document.createTextNode(' · '+p.textContent)); p.remove(); }
+  });
+  document.querySelectorAll('.ardate[data-iso]').forEach(function(e){var d=new Date(e.getAttribute('data-iso')); if(!isNaN(d)) e.textContent=f(d);});
+})();
+//]]>
+</script>
+</body>
+</html>

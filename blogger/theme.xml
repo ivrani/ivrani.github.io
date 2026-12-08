@@ -9,7 +9,9 @@
 <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
 <link href='https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&amp;family=Aref+Ruqaa:wght@400;700&amp;display=swap' rel='stylesheet'/>
 <b:skin version='1.0.0'><![CDATA[
-/* قالب «أوراق عبرية» لـ Blogger: منقول عن تصميم ivrani.github.io */
+/* Awraq Ibriyya - Blogger theme, from ivrani.github.io */
+
+
 :root{
   --paper:#ece3cc; --paper2:#e4d8bb; --ink:#1b2a44; --muted:#6a6250;
   --accent:#1b4f9c; --gold:#a8842f; --rule:#c7b88f;
@@ -25,7 +27,7 @@ body{margin:0;background:var(--paper);color:var(--ink);
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
 .frame{max-width:980px;margin:0 auto;padding:0 1.2rem}
-/* الترويسة */
+
 .masthead{border-top:6px solid var(--accent);border-bottom:3px double var(--ink);margin-bottom:2rem;background:var(--paper2)}
 .masthead .frame{text-align:center;padding-top:.6rem;padding-bottom:.4rem}
 .meta-row{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);
@@ -35,7 +37,7 @@ a:hover{text-decoration:underline}
 .tagline{margin:0;color:var(--muted);font-size:.95rem}
 nav{margin-top:.6rem;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:.15rem 0}
 nav a{color:var(--ink);margin:0 1rem;font-weight:700}
-/* زخارف */
+
 .orn{text-align:center;color:var(--gold);font-size:1.6rem;margin:.6rem 0}
 .orn.wide{letter-spacing:1rem;margin:2rem 0}
 .center{text-align:center}
@@ -43,20 +45,20 @@ nav a{color:var(--ink);margin:0 1rem;font-weight:700}
 .bab:hover{text-decoration:none;opacity:.85}
 .date{color:var(--muted);font-size:.8rem}
 .more{font-weight:700}
-/* مقالة اليوم */
+
 .lead{border:1px solid var(--rule);outline:1px solid var(--rule);outline-offset:4px;padding:1.5rem 2rem;background:rgba(255,255,255,.35)}
 .lead .label{float:left;font-family:"Aref Ruqaa",serif;color:var(--gold);font-size:1.1rem}
 .lead h2{font-size:2.2rem;line-height:1.6;margin:.4rem 0}
 .lead h2 a{color:var(--ink)}
 .subtitle{color:var(--muted);font-style:italic;margin:0}
 .excerpt{text-align:justify}
-/* البطاقات */
+
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem}
 .card{border-top:3px solid var(--ink);padding-top:.6rem}
 .card h3{font-size:1.3rem;line-height:1.6;margin:.3rem 0}
 .card h3 a{color:var(--ink)}
 .card p{margin:.2rem 0;text-align:justify;font-size:.95rem}
-/* صفحة المقالة */
+
 .maqala{max-width:720px;margin:0 auto}
 .maqala header{text-align:center}
 .maqala h1{font-size:2.5rem;line-height:1.5;margin:.6rem 0 .2rem}
@@ -64,7 +66,7 @@ nav a{color:var(--ink);margin:0 1rem;font-weight:700}
 .matn{text-align:justify;font-size:1.1rem}
 .matn p{margin:0 0 1.1rem;text-indent:1.5rem}
 .matn h2{font-family:"Aref Ruqaa",serif;font-size:1.5rem;color:var(--accent);text-align:center;margin:2rem 0 .6rem}
-.matn h2::before,.matn h2::after{content:" ❖ ";color:var(--gold);font-size:.9rem}
+.matn h2::before,.matn h2::after{content:" \2756  ";color:var(--gold);font-size:.9rem}
 .matn blockquote{margin:1.2rem 2rem;padding:.4rem 1.2rem;border-right:3px solid var(--gold);background:rgba(165,120,42,.07)}
 .matn blockquote p{text-indent:0}
 .asl{margin-top:2.5rem;border:1px dashed var(--rule);padding:.6rem 1.2rem;font-size:.9rem;background:var(--paper2)}
@@ -72,14 +74,14 @@ nav a{color:var(--ink);margin:0 1rem;font-weight:700}
 .asl p{margin:.2rem 0}
 .asl a{direction:ltr;unicode-bidi:embed}
 .next-prev{display:flex;justify-content:space-between;margin:2rem 0;font-size:.9rem;gap:1rem}
-/* الأبواب والأرشيف */
+
 .page-title{text-align:center;font-family:"Aref Ruqaa",serif;font-size:2.4rem}
 .bab-sec{border-top:1px solid var(--rule);padding-top:.6rem;margin-bottom:1.5rem}
 .bab-sec h2,.month{color:var(--accent);margin:0}
 .bab-sec{scroll-margin-top:1rem}
 .bab-sec small{color:var(--muted);font-size:.8rem}
 .desc{color:var(--muted);margin:0 0 .4rem}
-.list{list-style:"◆  ";padding-right:1.4rem}
+.list{list-style:"\25C6   ";padding-right:1.4rem}
 .list li::marker{color:var(--gold);font-size:.7rem}
 .empty{color:var(--muted)}
 .foot{text-align:center;color:var(--muted);font-size:.85rem;border-top:3px double var(--ink);margin-top:3rem;padding-bottom:2rem}
@@ -88,7 +90,7 @@ nav a{color:var(--ink);margin:0 1rem;font-weight:700}
   html{font-size:17px}.logo{font-size:2.6rem}nav a{margin:0 .4rem}
   .lead{padding:1rem}.lead h2{font-size:1.7rem}.maqala h1{font-size:1.9rem}
 }
-/* الصور: مقاس موحّد 16:9 */
+
 .sura{margin:1rem auto 2rem;max-width:640px;text-align:center}
 .sura img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--rule);padding:3px;background:var(--paper2)}
 .sura figcaption{font-size:.7rem;line-height:1.6;color:var(--muted);margin-top:.35rem}
@@ -97,14 +99,14 @@ nav a{color:var(--ink);margin:0 1rem;font-weight:700}
 .card-img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--rule);margin-top:.4rem}
 img{max-width:100%;height:auto}
 
-/* إضافات Blogger */
+
 .maqala header .subtitle{margin:0}
 .post-body .people{display:none}
 .post-body .nushirat{font-size:.8rem;color:var(--muted);text-align:center}
 .pager{display:flex;justify-content:space-between;margin:2rem 0;font-weight:700}
 .side{margin-top:3rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem}
 .side .widget h2{font-family:"Aref Ruqaa",serif;color:var(--accent);font-size:1.4rem;margin:0 0 .4rem;border-bottom:1px solid var(--rule)}
-.side ul{list-style:"◆  ";padding-right:1.4rem;margin:0}
+.side ul{list-style:"\25C6   ";padding-right:1.4rem;margin:0}
 .side li::marker{color:var(--gold);font-size:.7rem}
 .side .widget{scroll-margin-top:1rem}
 .side .widget-item-control,.side .quickedit{display:none}

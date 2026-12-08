@@ -220,6 +220,7 @@ img{max-width:100%;height:auto}
         </b:if>
       </b:loop>
       </ol>
+      <b:if cond='data:view.isHomepage'><p class='center'><a class='more' expr:href='data:blog.homepageUrl + &quot;search?max-results=100&quot;'>&#1603;&#1604;&#1617; &#1575;&#1604;&#1571;&#1608;&#1585;&#1575;&#1602; &#8592;</a></p></b:if>
     </section>
     <div class='pager'>
       <b:if cond='data:newerPageUrl'><a expr:href='data:newerPageUrl'>&#171; &#1575;&#1604;&#1571;&#1581;&#1583;&#1579;</a><b:else/><span/></b:if>

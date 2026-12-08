@@ -10,6 +10,7 @@
   BLOGGER_SINCE  تاريخ (YYYY-MM-DD) لا يُنشر ما قبله، لتفادي نقل الأرشيف القديم.
   DRY_RUN=1      يطبع ما سيُنشر دون نشر.
   BLOGGER_REFRESH=1  يعيد كتابة محتوى المقالات المنشورة سابقاً بالبنية الحالية.
+  BLOGGER_RESLUG=1   يعيد نشر المقالات ذات الروابط غير المقروءة برابط إنجليزي من اسم ملفها.
 """
 import datetime as dt
 import glob
@@ -150,17 +151,23 @@ def access_token():
 
 
 def existing_posts(token, blog):
-    titles, page = {}, None
+    """قائمة المقالات الموجودة على Blogger: المعرّف والعنوان والرابط."""
+    items, page = [], None
     while True:
         q = {"fetchBodies": "false", "maxResults": "500", "status": ["live", "scheduled", "draft"]}
         if page:
             q["pageToken"] = page
         r = request("GET", f"{API}/blogs/{blog}/posts?" + urllib.parse.urlencode(q, doseq=True), token)
         for p in r.get("items", []):
-            titles[html.unescape(p["title"]).strip()] = p["id"]
+            items.append({"id": p["id"], "title": html.unescape(p["title"]).strip(),
+                          "slug": os.path.basename(urllib.parse.urlparse(p.get("url", "")).path)[:-5]})
         page = r.get("nextPageToken")
         if not page:
-            return titles
+            return items
+
+
+def slug_of(meta):
+    return os.path.basename(meta["_path"])[11:-3]
 
 
 def main():
@@ -174,38 +181,44 @@ def main():
     dry = os.environ.get("DRY_RUN") == "1"
     blog = os.environ.get("BLOGGER_BLOG_ID", "")
     token = None if dry else access_token()
-    done = {} if dry else existing_posts(token, blog)
+    items = [] if dry else existing_posts(token, blog)
+    by_slug = {i["slug"]: i for i in items}
+    by_title = {i["title"]: i for i in items}
     refresh = os.environ.get("BLOGGER_REFRESH") == "1"
+    reslug = os.environ.get("BLOGGER_RESLUG") == "1"
+    delay = int(os.environ.get("BLOGGER_DELAY", "20"))
     count = 0
     for p in due:
-        title = str(p["title"]).strip()
-        if title in done and not refresh:
+        title, slug = str(p["title"]).strip(), slug_of(p)
+        found = by_slug.get(slug) or by_title.get(title)
+        old_url = found and found["slug"] != slug
+        if found and found["title"] == title and not (refresh or (reslug and old_url)):
             continue
-        body = {
-            "kind": "blogger#post",
-            "title": title,
-            "content": render(cfg, p),
-            "published": p["_date"].isoformat(),
-        }
-        if p.get("bab"):
-            body["labels"] = [str(p["bab"])]
+        content = render(cfg, p)
+        labels = [str(p["bab"])] if p.get("bab") else []
         if dry:
-            print("سيُنشر:", title, p["_date"].isoformat())
+            print("سيُنشر:", slug, title)
             continue
         if count:
-            time.sleep(int(os.environ.get("BLOGGER_DELAY", "20")))
+            time.sleep(delay)
         try:
-            if title in done:
-                r = request("PATCH", f"{API}/blogs/{blog}/posts/{done[title]}", token,
-                            {"content": body["content"], "labels": body.get("labels", [])})
+            if found and not (reslug and old_url):
+                r = request("PATCH", f"{API}/blogs/{blog}/posts/{found['id']}", token,
+                            {"title": title, "content": content, "labels": labels})
             else:
-                r = request("POST", f"{API}/blogs/{blog}/posts/?isDraft=false", token, body)
+                if found:  # رابط قديم غير مقروء: يُحذف ويُعاد نشره برابط إنجليزي
+                    request("DELETE", f"{API}/blogs/{blog}/posts/{found['id']}", token)
+                # Blogger يبني الرابط من العنوان عند النشر الأول، فننشر بعنوان لاتيني ثم نعيده عربياً
+                r = request("POST", f"{API}/blogs/{blog}/posts/?isDraft=false", token, {
+                    "kind": "blogger#post", "title": slug.replace("-", " "), "content": content,
+                    "labels": labels, "published": p["_date"].isoformat()})
+                r = request("PATCH", f"{API}/blogs/{blog}/posts/{r['id']}", token, {"title": title})
         except RateLimited:
             print("بلغنا حدّ Blogger المؤقت؛ يُستكمل الباقي في التشغيل القادم.")
             break
         print("نُشر:", title, "→", r.get("url"))
         count += 1
-    print(f"تم. نُشر {count} مقال(ات) جديدة على Blogger.")
+    print(f"تم. نُشر أو حُدّث {count} مقال(ات) على Blogger.")
 
 
 if __name__ == "__main__":

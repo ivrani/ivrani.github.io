@@ -8,6 +8,10 @@ on:
         description: "إعادة كتابة المقالات المنشورة سابقاً بالبنية الحالية"
         type: boolean
         default: false
+      reslug:
+        description: "إعادة نشر المقالات ذات الروابط غير المقروءة برابط إنجليزي"
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -31,6 +35,7 @@ jobs:
           BLOGGER_BLOG_ID: ${{ vars.BLOGGER_BLOG_ID || '3900102291821025408' }}
           BLOGGER_SINCE: ${{ vars.BLOGGER_SINCE }}
           BLOGGER_REFRESH: ${{ inputs.refresh && '1' || '' }}
+          BLOGGER_RESLUG: ${{ inputs.reslug && '1' || '' }}
           BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
           BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
           BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}

@@ -4,11 +4,9 @@ subtitle: "من أول محاضرة علمية في الجامعة إلى أرش
 date: 2026-12-08 22:31:00 +0300
 bab: "العلوم والمعرفة"
 people: "القدس، 1921–1991"
-image: "https://commons.wikimedia.org/wiki/Special:FilePath/Albert_Einstein,_Hebrew_University_of_Jerusalem.jpg?width=1280"
-image_alt: "ألبرت أينشتاين والجامعة العبرية في القدس"
-image_caption: "ألبرت أينشتاين، أحد مؤسسي الجامعة العبرية في القدس"
-image_credit: "ويكيميديا كومنز"
-image_page: "https://commons.wikimedia.org/wiki/File:Albert_Einstein,_Hebrew_University_of_Jerusalem.jpg"
+image: "/assets/img/einstein-vienna-1921.jpg"
+image_alt: "ألبرت أينشتاين أمام سبورة خلال محاضرة في فيينا"
+image_caption: "ألبرت أينشتاين خلال محاضرة في فيينا عام 1921. ملكية عامة"
 image_fit: contain
 source_title: "Prof. Albert Einstein – Nobel Prize Laureate"
 source_author: "الجامعة العبرية في القدس"

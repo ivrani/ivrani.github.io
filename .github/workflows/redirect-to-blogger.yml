@@ -1,0 +1,45 @@
+name: تحويل المقالات الجديدة إلى Blogger
+# أي مقالة جديدة تُضاف إلى _posts بتاريخ 9 ديسمبر 2026 أو بعده
+# تُنقل تلقائياً إلى _blogger، فتُنشر في Blogger وحده ولا يبنيها الموقع.
+on:
+  push:
+    branches: [main]
+    paths: ["_posts/**"]
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: redirect-to-blogger
+  cancel-in-progress: false
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: نقل المقالات الجديدة إلى _blogger
+        id: move
+        run: |
+          python3 - <<'PY'
+          import glob, os, re, subprocess
+          CUTOFF = "2026-12-09"
+          moved = []
+          for f in sorted(glob.glob("_posts/*.md")):
+              m = re.match(r"(\d{4}-\d\d-\d\d)-", os.path.basename(f))
+              if m and m.group(1) >= CUTOFF:
+                  dest = os.path.join("_blogger", os.path.basename(f))
+                  os.makedirs("_blogger", exist_ok=True)
+                  subprocess.run(["git", "mv", "-f", f, dest], check=True)
+                  moved.append(os.path.basename(f))
+          print("\n".join(moved) or "لا جديد")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as o:
+              o.write(f"count={len(moved)}\n")
+          PY
+      - name: حفظ النقل
+        if: steps.move.outputs.count != '0'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git commit -m "نقل ${{ steps.move.outputs.count }} مقالة جديدة إلى _blogger: تُنشر في Blogger وحده"
+          git push
